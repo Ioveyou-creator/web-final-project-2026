@@ -1,0 +1,82 @@
+/* ========== common.css : 두 페이지 공통 스타일 ========== */
+
+/* ========== 컬러 변수 ========== */
+:root {
+  --bg: #e8d5c0;      /* 배경 : 라이트브라운 */
+  --surface: #fff8ee; /* 카드·폼·모달 : 아이보리 */
+  --main: #9c6b4e;    /* 버튼·강조 : 브라운 */
+  --text: #4a3428;    /* 글자 */
+  --sub: #7a6152;     /* 보조 글자 */
+  --point: #7c9a6e;   /* 포인트 : 식물 초록 */
+  --line: #d4bfa8;    /* 구분선 */
+}
+
+/* 다크모드 : body에 .dark-mode가 붙으면 변수 값만 바뀜 */
+body.dark-mode {
+  --bg: #2b211b;
+  --surface: #3a2d24;
+  --main: #c8946e;
+  --text: #f5ebdd;
+  --sub: #c9b8a6;
+  --point: #8faf80;
+  --line: #5a4638;
+}
+
+/* ========== 기본 ========== */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+main {
+  flex: 1;
+}
+
+/* ========== 공통 레이아웃 ========== */
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+/* 섹션 제목 위 손글씨 라벨 */
+.section-label {
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  color: var(--point);
+}
+
+.section-title {
+  font-size: 36px;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  color: var(--sub);
+}
+
+/* ========== 공통 버튼 ========== */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 30px;
+  background-color: var(--main);
+  color: #fff8ee;
+  font-weight: 700;
+  transition: transform 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
