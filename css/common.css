@@ -80,3 +80,131 @@ main {
 .btn:hover {
   transform: translateY(-3px);
 }
+
+/* ========== 헤더 ========== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.3s;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--main);
+}
+
+.logo span {
+  font-family: 'Gaegu', cursive;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--sub);
+}
+
+.menu {
+  display: flex;
+  gap: 36px;
+}
+
+.menu a {
+  font-weight: 700;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: var(--main);
+}
+
+.header-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* 햄버거 버튼 : PC에서는 숨김 */
+.hamburger {
+  display: none;
+  font-size: 24px;
+}
+
+/* ========== 푸터 ========== */
+.footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.footer-brand p {
+  margin-top: 8px;
+}
+
+.footer-info {
+  display: flex;
+  gap: 60px;
+}
+
+.footer-info h2 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.footer-info a:hover {
+  color: var(--main);
+}
+
+.copyright {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ========== 반응형 : 푸터 ========== */
+/* 태블릿 (1439px 이하) */
+@media (max-width: 1439px) {
+  .footer-info {
+    gap: 40px;
+  }
+}
+
+/* 모바일 (767px 이하) */
+@media (max-width: 767px) {
+  .footer-inner {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
