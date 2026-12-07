@@ -188,9 +188,17 @@ main {
   font-size: 13px;
 }
 
-/* ========== 반응형 : 푸터 ========== */
+/* ========== 반응형 ========== */
 /* 태블릿 (1439px 이하) */
 @media (max-width: 1439px) {
+  .menu {
+    gap: 24px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+
   .footer-info {
     gap: 40px;
   }
@@ -198,8 +206,38 @@ main {
 
 /* 모바일 (767px 이하) */
 @media (max-width: 767px) {
-  .footer-inner {
+  .header-inner {
+    height: 64px;
+  }
+
+  /* 메뉴 : 숨겼다가 .open이 붙으면 헤더 아래로 펼침 */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
     flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .menu a {
+    display: block;
+    padding: 14px 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .footer-inner {
     gap: 32px;
   }
 
