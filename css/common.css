@@ -9,6 +9,7 @@
   --sub: #7a6152;     /* 보조 글자 */
   --point: #7c9a6e;   /* 포인트 : 식물 초록 */
   --line: #d4bfa8;    /* 구분선 */
+  --glow: rgba(243, 217, 164, 0.8); /* 햇살 */
 }
 
 /* 다크모드 : body에 .dark-mode가 붙으면 변수 값만 바뀜 */
@@ -20,6 +21,7 @@ body.dark-mode {
   --sub: #c9b8a6;
   --point: #8faf80;
   --line: #5a4638;
+  --glow: rgba(224, 168, 92, 0.2); /* 촛불빛 */
 }
 
 /* ========== 기본 ========== */
@@ -29,6 +31,7 @@ body {
   min-height: 100vh;
   font-family: 'Noto Sans KR', sans-serif;
   line-height: 1.6;
+  word-break: keep-all;
   background-color: var(--bg);
   color: var(--text);
   transition: background-color 0.3s, color 0.3s;
@@ -79,6 +82,13 @@ main {
 
 .btn:hover {
   transform: translateY(-3px);
+}
+
+/* 테두리만 있는 버튼 */
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--main);
+  color: var(--main);
 }
 
 /* ========== 헤더 ========== */

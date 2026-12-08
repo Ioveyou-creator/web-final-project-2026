@@ -1,0 +1,89 @@
+/* ========== main.css : 메인 페이지 전용 스타일 ========== */
+
+/* ========== 히어로 ========== */
+.hero {
+  position: relative;
+  z-index: 0; /* 뒤에 겹친 종이(z-index: -1)가 히어로 배경 위에 보이도록 기준을 만듦 */
+  padding: 140px 0;
+  /* 햇살 느낌 : 오른쪽 위에서 퍼지는 원형 그라데이션 (사진이 준비되면 교체) */
+  background: radial-gradient(circle at 80% 20%, var(--glow), transparent 60%);
+  text-align: center;
+}
+
+/* 글 상자 : 뒤에 종이 한 장을 비스듬히 겹쳐 '겹겹' 표현 */
+.hero-content {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 40px;
+  background-color: var(--surface);
+  border-radius: 16px;
+  transition: background-color 0.3s;
+}
+
+.hero-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--line);
+  border-radius: 16px;
+  transform: rotate(-3deg);
+}
+
+.hero-title {
+  margin: 8px 0 20px;
+  font-size: 52px;
+  line-height: 1.3;
+}
+
+.hero-title strong {
+  color: var(--main);
+}
+
+.hero-desc {
+  margin-bottom: 36px;
+  color: var(--sub);
+  font-size: 18px;
+}
+
+.hero-btns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ========== 반응형 ========== */
+/* 태블릿 (1439px 이하) */
+@media (max-width: 1439px) {
+  .hero {
+    padding: 100px 0;
+  }
+
+  .hero-title {
+    font-size: 44px;
+  }
+}
+
+/* 모바일 (767px 이하) */
+@media (max-width: 767px) {
+  .hero {
+    padding: 64px 0;
+  }
+
+  .hero-content {
+    padding: 40px 24px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+  }
+}
