@@ -69,6 +69,12 @@ main {
   color: var(--sub);
 }
 
+/* 가운데 정렬 섹션 머리글 */
+.section-head {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
 /* ========== 공통 버튼 ========== */
 .btn {
   display: inline-block;

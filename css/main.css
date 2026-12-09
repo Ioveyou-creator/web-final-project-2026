@@ -110,6 +110,83 @@
   font-weight: 700;
 }
 
+/* ========== 클래스 ========== */
+/* 카드 4개를 grid로 배치 : PC 4열 → 태블릿 2열 → 모바일 1열 */
+.class-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.class-card {
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--surface);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.class-card:hover {
+  transform: translateY(-8px);
+}
+
+/* 사진 자리 (임시) */
+.class-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  background-color: var(--line);
+  color: var(--sub);
+  font-size: 14px;
+}
+
+.class-body {
+  padding: 24px;
+}
+
+.class-num {
+  font-family: 'Gaegu', cursive;
+  font-size: 20px;
+  color: var(--point);
+}
+
+.class-body h3 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.class-desc {
+  margin-bottom: 20px;
+  color: var(--sub);
+  font-size: 15px;
+}
+
+/* 소요 시간 · 인원 · 가격 */
+.class-info {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 14px;
+}
+
+.class-info div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.class-info dt {
+  color: var(--sub);
+}
+
+.class-info dd {
+  font-weight: 700;
+}
+
+.class-btn {
+  margin-top: 48px;
+  text-align: center;
+}
+
 /* ========== 반응형 ========== */
 /* 태블릿 (1439px 이하) */
 @media (max-width: 1439px) {
@@ -127,6 +204,10 @@
 
   .story-img {
     height: 380px;
+  }
+
+  .class-list {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -162,5 +243,9 @@
     flex: none;
     width: 100%;
     height: 260px;
+  }
+
+  .class-list {
+    grid-template-columns: 1fr;
   }
 }
