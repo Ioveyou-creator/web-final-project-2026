@@ -187,6 +187,71 @@
   text-align: center;
 }
 
+/* ========== 카페 메뉴 ========== */
+.cafe {
+  background-color: var(--surface);
+  transition: background-color 0.3s;
+}
+
+/* 메뉴판 : 표 2개를 나란히 */
+.menu-board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 64px;
+  padding: 48px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.menu-table {
+  width: 100%;
+}
+
+.menu-table caption {
+  margin-bottom: 16px;
+  font-family: 'Gaegu', cursive;
+  font-size: 30px;
+  color: var(--main);
+  text-align: left;
+}
+
+.menu-table th,
+.menu-table td {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+  text-align: left;
+}
+
+/* 머리줄 */
+.menu-table thead th {
+  border-bottom: 2px solid var(--main);
+  color: var(--sub);
+  font-size: 14px;
+}
+
+/* 가격은 오른쪽 정렬 */
+.menu-table td,
+.menu-table thead th:last-child {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 메뉴 설명 */
+.menu-table tbody th span {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.menu-note {
+  margin-top: 24px;
+  color: var(--sub);
+  font-size: 14px;
+  text-align: center;
+}
+
 /* ========== 반응형 ========== */
 /* 태블릿 (1439px 이하) */
 @media (max-width: 1439px) {
@@ -208,6 +273,11 @@
 
   .class-list {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-board {
+    gap: 40px;
+    padding: 40px;
   }
 }
 
@@ -247,5 +317,10 @@
 
   .class-list {
     grid-template-columns: 1fr;
+  }
+
+  .menu-board {
+    grid-template-columns: 1fr;
+    padding: 28px 20px;
   }
 }
