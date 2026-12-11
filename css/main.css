@@ -119,7 +119,6 @@
 }
 
 .class-card {
-  overflow: hidden;
   border-radius: 16px;
   background-color: var(--surface);
   transition: transform 0.3s, background-color 0.3s;
@@ -135,6 +134,7 @@
   justify-content: center;
   align-items: center;
   height: 200px;
+  border-radius: 16px 16px 0 0; /* 위쪽 모서리만 둥글게 */
   background-color: var(--line);
   color: var(--sub);
   font-size: 14px;
@@ -231,7 +231,7 @@
 
 /* 가격은 오른쪽 정렬 */
 .menu-table td,
-.menu-table thead th:last-child {
+.menu-table .price {
   text-align: right;
   font-weight: 700;
   white-space: nowrap;
@@ -250,6 +250,66 @@
   color: var(--sub);
   font-size: 14px;
   text-align: center;
+}
+
+/* ========== 후기 ========== */
+/* 메모지 3장을 벽에 붙인 느낌 */
+.review-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.review-card {
+  position: relative;
+  width: 320px;
+  padding: 44px 28px 28px;
+  background-color: var(--surface);
+  box-shadow: 0 6px 16px rgba(74, 52, 40, 0.12);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+/* 마스킹테이프 */
+.review-card::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 100px;
+  height: 28px;
+  background-color: var(--glow);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+/* 메모지마다 기울기를 다르게 */
+.tilt-left {
+  transform: rotate(-2deg);
+}
+
+.tilt-right {
+  transform: rotate(2deg);
+}
+
+/* 마우스를 올리면 똑바로 */
+.review-card:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.review-star {
+  color: var(--main);
+  letter-spacing: 2px;
+}
+
+.review-text {
+  margin: 12px 0 20px;
+}
+
+.review-name {
+  font-family: 'Gaegu', cursive;
+  font-size: 18px;
+  color: var(--sub);
+  text-align: right;
 }
 
 /* ========== 반응형 ========== */
@@ -322,5 +382,9 @@
   .menu-board {
     grid-template-columns: 1fr;
     padding: 28px 20px;
+  }
+
+  .review-card {
+    width: 100%;
   }
 }
