@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu&family=Noto+Sans+KR:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -296,7 +297,71 @@
       </div>
     </section>
 
-    <!-- 섹션 : 갤러리 -->
+    <!-- ========== 갤러리 ========== -->
+    <section class="section gallery" id="gallery">
+      <div class="inner">
+        <div class="section-head">
+          <p class="section-label">gallery</p>
+          <h2 class="section-title">겹겹에서 태어난 작품들</h2>
+          <p class="section-desc">수강생들이 직접 만든 작품을 넘겨 보세요.</p>
+        </div>
+
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <!-- 사진이 준비되면 <img src="images/gallery-1.jpg" alt="완성한 스크랩 다이어리"> 로 교체 -->
+              <div class="gallery-img">
+                <p>gallery-1 사진 자리</p>
+              </div>
+              <p class="gallery-caption">완성한 스크랩 다이어리</p>
+            </div>
+
+            <div class="swiper-slide">
+              <!-- 사진이 준비되면 <img src="images/gallery-2.jpg" alt="나만의 향수 30ml"> 로 교체 -->
+              <div class="gallery-img">
+                <p>gallery-2 사진 자리</p>
+              </div>
+              <p class="gallery-caption">나만의 향수 30ml</p>
+            </div>
+
+            <div class="swiper-slide">
+              <!-- 사진이 준비되면 <img src="images/gallery-3.jpg" alt="커피 향 캔들"> 로 교체 -->
+              <div class="gallery-img">
+                <p>gallery-3 사진 자리</p>
+              </div>
+              <p class="gallery-caption">커피 향 캔들</p>
+            </div>
+
+            <div class="swiper-slide">
+              <!-- 사진이 준비되면 <img src="images/gallery-4.jpg" alt="폭신한 터프팅 러그"> 로 교체 -->
+              <div class="gallery-img">
+                <p>gallery-4 사진 자리</p>
+              </div>
+              <p class="gallery-caption">폭신한 터프팅 러그</p>
+            </div>
+
+            <div class="swiper-slide">
+              <!-- 사진이 준비되면 <img src="images/gallery-5.jpg" alt="창가 자리의 겹겹 라테"> 로 교체 -->
+              <div class="gallery-img">
+                <p>gallery-5 사진 자리</p>
+              </div>
+              <p class="gallery-caption">창가 자리의 겹겹 라테</p>
+            </div>
+
+            <div class="swiper-slide">
+              <!-- 사진이 준비되면 <img src="images/gallery-6.jpg" alt="실을 심는 손"> 로 교체 -->
+              <div class="gallery-img">
+                <p>gallery-6 사진 자리</p>
+              </div>
+              <p class="gallery-caption">실을 심는 손</p>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- ========== 후기 ========== -->
     <section class="section review" id="review">
@@ -359,5 +424,7 @@
   </footer>
 
   <script src="js/common.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

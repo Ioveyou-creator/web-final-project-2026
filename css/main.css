@@ -252,6 +252,31 @@
   text-align: center;
 }
 
+/* ========== 갤러리 (Swiper) ========== */
+.swiper {
+  padding-bottom: 56px; /* 아래 점(pagination) 자리 */
+  --swiper-theme-color: var(--main); /* 점·화살표 색을 브랜드 색으로 */
+}
+
+/* 사진 자리 (임시) */
+.gallery-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 320px;
+  border-radius: 16px;
+  background-color: var(--surface);
+  border: 2px dashed var(--line);
+  color: var(--sub);
+}
+
+.gallery-caption {
+  margin-top: 12px;
+  font-family: 'Gaegu', cursive;
+  font-size: 20px;
+  text-align: center;
+}
+
 /* ========== 후기 ========== */
 /* 메모지 3장을 벽에 붙인 느낌 */
 .review-list {
@@ -386,5 +411,9 @@
 
   .review-card {
     width: 100%;
+  }
+
+  .gallery-img {
+    height: 260px;
   }
 }
