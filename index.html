@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -41,7 +42,7 @@
   <main>
     <!-- ========== 히어로 ========== -->
     <section class="hero">
-      <div class="inner">
+      <div class="inner" data-aos="fade-up">
         <div class="hero-content">
           <p class="section-label">coffee &amp; craft studio</p>
           <h1 class="hero-title">취향을 <strong>겹겹이</strong><br>쌓는 오후</h1>
@@ -61,11 +62,11 @@
     <section class="section story" id="story">
       <div class="inner story-inner">
         <!-- 사진이 준비되면 <img src="images/story.jpg" alt="..."> 로 교체 -->
-        <div class="story-img">
+        <div class="story-img" data-aos="fade-up">
           <p>공방 사진 자리</p>
         </div>
 
-        <div class="story-text">
+        <div class="story-text" data-aos="fade-up" data-aos-delay="200">
           <p class="section-label">our story</p>
           <h2 class="section-title">좋아하는 것들을<br>한 겹씩 쌓는 곳</h2>
           <p>
@@ -89,13 +90,13 @@
     <!-- ========== 클래스 ========== -->
     <section class="section class" id="class">
       <div class="inner">
-        <div class="section-head">
+        <div class="section-head" data-aos="fade-up">
           <p class="section-label">one-day class</p>
           <h2 class="section-title">오늘은 어떤 걸 겹쳐볼까요?</h2>
           <p class="section-desc">모든 클래스는 예약제로 운영되고, 시그니처 음료 한 잔이 함께 나가요.</p>
         </div>
 
-        <div class="class-list">
+        <div class="class-list" data-aos="fade-up">
           <article class="class-card">
             <!-- 사진이 준비되면 <img> 로 교체 -->
             <div class="class-img">
@@ -210,13 +211,13 @@
     <!-- ========== 카페 메뉴 ========== -->
     <section class="section cafe" id="cafe">
       <div class="inner">
-        <div class="section-head">
+        <div class="section-head" data-aos="fade-up">
           <p class="section-label">cafe menu</p>
           <h2 class="section-title">만들다 쉬어가는 커피 한 잔</h2>
           <p class="section-desc">클래스를 듣지 않아도 카페만 이용할 수 있어요.</p>
         </div>
 
-        <div class="menu-board">
+        <div class="menu-board" data-aos="fade-up">
           <table class="menu-table">
             <caption>Coffee</caption>
             <thead>
@@ -300,13 +301,13 @@
     <!-- ========== 갤러리 ========== -->
     <section class="section gallery" id="gallery">
       <div class="inner">
-        <div class="section-head">
+        <div class="section-head" data-aos="fade-up">
           <p class="section-label">gallery</p>
           <h2 class="section-title">겹겹에서 태어난 작품들</h2>
           <p class="section-desc">수강생들이 직접 만든 작품을 넘겨 보세요.</p>
         </div>
 
-        <div class="swiper">
+        <div class="swiper" data-aos="fade-up">
           <div class="swiper-wrapper">
             <div class="swiper-slide">
               <!-- 사진이 준비되면 <img src="images/gallery-1.jpg" alt="완성한 스크랩 다이어리"> 로 교체 -->
@@ -366,13 +367,13 @@
     <!-- ========== 후기 ========== -->
     <section class="section review" id="review">
       <div class="inner">
-        <div class="section-head">
+        <div class="section-head" data-aos="fade-up">
           <p class="section-label">review</p>
           <h2 class="section-title">겹겹을 다녀간 사람들</h2>
           <p class="section-desc">수강생들이 남겨 준 메모를 벽에 붙여 두었어요.</p>
         </div>
 
-        <ul class="review-list">
+        <ul class="review-list" data-aos="fade-up">
           <li class="review-card tilt-left">
             <p class="review-star">★★★★★</p>
             <p class="review-text">조향 클래스에서 만든 향수를 매일 뿌리고 다녀요. 탑 노트부터 한 겹씩 쌓아가는 과정이 정말 재밌었어요.</p>
@@ -425,6 +426,7 @@
 
   <script src="js/common.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
