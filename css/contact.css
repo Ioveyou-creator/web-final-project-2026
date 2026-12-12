@@ -1,0 +1,154 @@
+/* ========== contact.css : 문의 페이지 전용 스타일 ========== */
+
+.contact {
+  padding: 80px 0 100px;
+}
+
+/* 안내와 폼을 좌우로 나눔 (안내 1 : 폼 2) */
+.contact-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.contact-info,
+.contact-form {
+  padding: 40px;
+  border-radius: 16px;
+  background-color: var(--surface);
+  transition: background-color 0.3s;
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-form {
+  flex: 2;
+}
+
+/* ========== 왼쪽 안내 ========== */
+.contact-info h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.info-list li {
+  margin-bottom: 10px;
+  color: var(--sub);
+  font-size: 15px;
+}
+
+.info-list li::before {
+  content: '✔ ';
+  color: var(--point);
+}
+
+.info-detail {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+  font-size: 15px;
+}
+
+.info-detail div {
+  margin-bottom: 12px;
+}
+
+.info-detail dt {
+  font-weight: 700;
+}
+
+.info-detail dd {
+  color: var(--sub);
+}
+
+/* ========== 오른쪽 폼 ========== */
+/* 입력칸 2개를 한 줄에 */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.required {
+  color: var(--main);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--bg);
+  outline: none;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+/* 입력 중인 칸 강조 */
+input:focus,
+textarea:focus {
+  border-color: var(--main);
+}
+
+textarea {
+  height: 160px;
+}
+
+/* 문의 보내기 버튼 */
+.submit-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.submit-btn:active {
+  background-color: var(--text);
+}
+
+/* ========== 반응형 ========== */
+/* 태블릿 (1439px 이하) */
+@media (max-width: 1439px) {
+  .contact-inner {
+    gap: 24px;
+  }
+
+  .contact-info,
+  .contact-form {
+    padding: 32px;
+  }
+}
+
+/* 모바일 (767px 이하) */
+@media (max-width: 767px) {
+  .contact {
+    padding: 56px 0 72px;
+  }
+
+  .contact-inner {
+    flex-direction: column;
+  }
+
+  /* 세로 배치에서는 flex 비율 해제 */
+  .contact-info,
+  .contact-form {
+    flex: none;
+    width: 100%;
+    padding: 28px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
