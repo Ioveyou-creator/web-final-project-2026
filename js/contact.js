@@ -15,5 +15,44 @@ comboItems.forEach(function (item) {
   item.addEventListener('click', function () {
     comboBtn.textContent = item.textContent;
     combo.classList.remove('open');
+    combo.classList.remove('error'); // 고르면 에러 표시 지우기
   });
 });
+
+// ========== 필수 입력 검사 ==========
+const nameInput = document.querySelector('#name');
+const emailInput = document.querySelector('#email');
+const messageInput = document.querySelector('#message');
+const submitBtn = document.querySelector('#submitBtn');
+
+function checkForm() {
+  // 이름
+  if (nameInput.value === '') {
+    nameInput.classList.add('error');
+  } else {
+    nameInput.classList.remove('error');
+  }
+
+  // 이메일
+  if (emailInput.value === '') {
+    emailInput.classList.add('error');
+  } else {
+    emailInput.classList.remove('error');
+  }
+
+  // 문의 유형 : 아직 고르지 않았으면 버튼 글자가 '선택하세요' 그대로
+  if (comboBtn.textContent === '선택하세요') {
+    combo.classList.add('error');
+  } else {
+    combo.classList.remove('error');
+  }
+
+  // 문의 내용
+  if (messageInput.value === '') {
+    messageInput.classList.add('error');
+  } else {
+    messageInput.classList.remove('error');
+  }
+}
+
+submitBtn.addEventListener('click', checkForm);
