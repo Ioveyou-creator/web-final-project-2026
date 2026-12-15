@@ -83,7 +83,7 @@
               <div class="field">
                 <label for="email">이메일 <span class="required">*</span></label>
                 <input type="email" id="email" placeholder="hello@example.com">
-                <p class="msg">이메일을 입력해 주세요.</p>
+                <p class="msg" id="emailMsg">이메일을 입력해 주세요.</p>
               </div>
             </div>
 
@@ -124,6 +124,17 @@
         </div>
       </div>
     </section>
+
+    <!-- ========== 문의 성공 모달 ========== -->
+    <div class="modal">
+      <div class="modal-box">
+        <button type="button" class="close" aria-label="닫기">×</button>
+        <p class="modal-icon">☕</p>
+        <h2>문의가 접수되었어요!</h2>
+        <p>남겨 주신 이메일로 영업일 기준 1~2일 안에 답장을 드릴게요.</p>
+        <button type="button" class="btn modal-ok">확인</button>
+      </div>
+    </div>
   </main>
 
   <footer class="footer">

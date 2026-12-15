@@ -198,6 +198,60 @@ textarea.error,
   background-color: var(--text);
 }
 
+/* ========== 문의 성공 모달 ========== */
+/* 딤드 : 화면 전체를 어둡게 덮고, 상자를 가운데에 (평소엔 숨김) */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 200;
+}
+
+.modal.open {
+  display: flex;
+}
+
+/* 대화 상자 */
+.modal-box {
+  position: relative;
+  width: 90%;
+  max-width: 480px;
+  padding: 40px 32px 32px;
+  border-radius: 16px;
+  background-color: var(--surface);
+  text-align: center;
+}
+
+/* 닫기 버튼 : 오른쪽 위 */
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.modal-icon {
+  font-size: 40px;
+}
+
+.modal-box h2 {
+  margin: 8px 0 12px;
+  font-size: 22px;
+  color: var(--main);
+}
+
+.modal-box p {
+  color: var(--sub);
+}
+
+.modal-ok {
+  margin-top: 24px;
+}
+
 /* ========== 반응형 ========== */
 /* 태블릿 (1439px 이하) */
 @media (max-width: 1439px) {
