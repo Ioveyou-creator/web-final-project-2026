@@ -5,8 +5,11 @@
   position: relative;
   z-index: 0; /* 뒤에 겹친 종이(z-index: -1)가 히어로 배경 위에 보이도록 기준을 만듦 */
   padding: 140px 0;
-  /* 햇살 느낌 : 오른쪽 위에서 퍼지는 원형 그라데이션 (사진이 준비되면 교체) */
-  background: radial-gradient(circle at 80% 20%, var(--glow), transparent 60%);
+  /* 배경 사진 위에 햇살 그라데이션과 반투명 막을 겹침 */
+  background:
+    radial-gradient(circle at 80% 20%, var(--glow), transparent 60%),
+    linear-gradient(var(--dim), var(--dim)),
+    url(../images/hero.jpg) center / cover no-repeat;
   text-align: center;
 }
 
@@ -71,16 +74,11 @@
   flex: 1;
 }
 
-/* 사진 자리 (임시) */
-.story-img {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 460px;
-  border: 2px dashed var(--line);
+/* 사진 : flex 칸(div) 안에 넣고, 4:3으로 미리 잘라 둔 파일이라 높이는 자동 */
+.story-img img {
+  width: 100%;
+  height: auto;
   border-radius: 16px;
-  background-color: var(--bg);
-  color: var(--sub);
 }
 
 .story-text p {
@@ -128,16 +126,11 @@
   transform: translateY(-8px);
 }
 
-/* 사진 자리 (임시) */
+/* 사진 : 위쪽 모서리만 둥글게 */
 .class-img {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 200px;
-  border-radius: 16px 16px 0 0; /* 위쪽 모서리만 둥글게 */
-  background-color: var(--line);
-  color: var(--sub);
-  font-size: 14px;
+  width: 100%;
+  height: auto;
+  border-radius: 16px 16px 0 0;
 }
 
 .class-body {
@@ -258,16 +251,11 @@
   --swiper-theme-color: var(--main); /* 점·화살표 색을 브랜드 색으로 */
 }
 
-/* 사진 자리 (임시) */
+/* 사진 : 정사각형으로 미리 잘라 둔 파일 */
 .gallery-img {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 320px;
+  width: 100%;
+  height: auto;
   border-radius: 16px;
-  background-color: var(--surface);
-  border: 2px dashed var(--line);
-  color: var(--sub);
 }
 
 .gallery-caption {
@@ -352,10 +340,6 @@
     gap: 48px;
   }
 
-  .story-img {
-    height: 380px;
-  }
-
   .class-list {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -396,8 +380,6 @@
   /* 세로 배치에서는 flex: 1이 높이를 덮어쓰므로 해제 */
   .story-img {
     flex: none;
-    width: 100%;
-    height: 260px;
   }
 
   .class-list {
@@ -413,7 +395,4 @@
     width: 100%;
   }
 
-  .gallery-img {
-    height: 260px;
-  }
 }
