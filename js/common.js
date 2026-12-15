@@ -1,6 +1,6 @@
-// ========== common.js : 두 페이지 공통 기능 ==========
+//두 페이지 공통 기능
 
-// ========== 다크모드 ==========
+//다크모드
 const toggleBtn = document.querySelector('.toggle-btn');
 
 function toggleDarkMode() {
@@ -15,7 +15,7 @@ function toggleDarkMode() {
 
 toggleBtn.addEventListener('click', toggleDarkMode);
 
-// ========== 모바일 햄버거 메뉴 ==========
+//모바일 햄버거 메뉴
 const hamburger = document.querySelector('.hamburger');
 const menu = document.querySelector('.menu');
 const menuLinks = document.querySelectorAll('.menu a');

@@ -1,21 +1,21 @@
-/* ========== common.css : 두 페이지 공통 스타일 ========== */
+/*두 페이지 공통 스타일 구현*/
 
-/* ========== 컬러 변수 ========== */
+/*컬러*/
 :root {
   --bg: #e8d5c0;      /* 배경 : 라이트브라운 */
   --surface: #fff8ee; /* 카드·폼·모달 : 아이보리 */
   --main: #87573b;    /* 버튼·강조 : 브라운 */
-  --text: #4a3428;    /* 글자 */
-  --sub: #6e5547;     /* 보조 글자 */
-  --point: #566f49;   /* 포인트 : 식물 초록 */
-  --line: #d4bfa8;    /* 구분선 */
-  --glow: rgba(243, 217, 164, 0.8); /* 햇살 */
-  --error: #c0392b;   /* 에러 */
+  --text: #4a3428;    
+  --sub: #6e5547;     
+  --point: #566f49;   
+  --line: #d4bfa8;   
+  --glow: rgba(243, 217, 164, 0.8); /* 햇살 톤 */
+  --error: #c0392b; 
   --dim: rgba(255, 248, 238, 0.35); /* 사진 위 반투명 막 */
-  --btn-text: #fff8ee; /* 버튼 글자 */
+  --btn-text: #fff8ee; 
 }
 
-/* 다크모드 : body에 .dark-mode가 붙으면 변수 값만 바뀜 */
+/* 다크모드 */
 body.dark-mode {
   --bg: #2b211b;
   --surface: #3a2d24;
@@ -27,10 +27,10 @@ body.dark-mode {
   --glow: rgba(224, 168, 92, 0.2); /* 촛불빛 */
   --error: #ff8a7a;
   --dim: rgba(43, 33, 27, 0.6);
-  --btn-text: #2b211b; /* 밝은 버튼 위에는 어두운 글자 */
+  --btn-text: #2b211b;
 }
 
-/* ========== 기본 ========== */
+/* 기본*/
 body {
   display: flex;
   flex-direction: column;
@@ -47,7 +47,7 @@ main {
   flex: 1;
 }
 
-/* ========== 공통 레이아웃 ========== */
+/*공통 레이아웃*/
 .inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -58,7 +58,7 @@ main {
   padding: 100px 0;
 }
 
-/* 섹션 제목 위 손글씨 라벨 */
+/*손글씨 라벨*/
 .section-label {
   font-family: 'Gaegu', cursive;
   font-size: 22px;
@@ -75,13 +75,13 @@ main {
   color: var(--sub);
 }
 
-/* 가운데 정렬 섹션 머리글 */
+/*머리글 */
 .section-head {
   margin-bottom: 56px;
   text-align: center;
 }
 
-/* ========== 공통 버튼 ========== */
+/*공통 버튼*/
 .btn {
   display: inline-block;
   padding: 14px 32px;
@@ -96,14 +96,14 @@ main {
   transform: translateY(-3px);
 }
 
-/* 테두리만 있는 버튼 */
+/*테두리만 있는 버튼*/
 .btn-outline {
   background-color: transparent;
   border: 2px solid var(--main);
   color: var(--main);
 }
 
-/* ========== 헤더 ========== */
+/*헤더*/
 .header {
   position: sticky;
   top: 0;
@@ -161,13 +161,13 @@ main {
   white-space: nowrap;
 }
 
-/* 햄버거 버튼 : PC에서는 숨김 */
+/*햄버거 버튼 : PC에선 숨김*/
 .hamburger {
   display: none;
   font-size: 24px;
 }
 
-/* ========== 푸터 ========== */
+/*푸터*/
 .footer {
   background-color: var(--surface);
   border-top: 1px solid var(--line);
@@ -210,8 +210,8 @@ main {
   font-size: 13px;
 }
 
-/* ========== 반응형 ========== */
-/* 태블릿 (1439px 이하) */
+/*반응형 */
+/* 태블릿*/
 @media (max-width: 1439px) {
   .menu {
     gap: 24px;
@@ -226,13 +226,13 @@ main {
   }
 }
 
-/* 모바일 (767px 이하) */
+/* 모바일*/
 @media (max-width: 767px) {
   .header-inner {
     height: 64px;
   }
 
-  /* 메뉴 : 숨겼다가 .open이 붙으면 헤더 아래로 펼침 */
+  /* 메뉴*/
   .menu {
     display: none;
     position: absolute;

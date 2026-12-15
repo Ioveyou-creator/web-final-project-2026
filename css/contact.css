@@ -1,10 +1,10 @@
-/* ========== contact.css : 문의 페이지 전용 스타일 ========== */
+/* 문의 페이지 전용 스타일*/
 
 .contact {
   padding: 80px 0 100px;
 }
 
-/* 안내와 폼을 좌우로 나눔 (안내 1 : 폼 2) */
+/*안내와 폼을 나눔 (안내 1 : 폼 2)*/
 .contact-inner {
   display: flex;
   align-items: flex-start;
@@ -27,7 +27,7 @@
   flex: 2;
 }
 
-/* ========== 왼쪽 안내 ========== */
+/*왼쪽 안내*/
 .contact-info h2 {
   margin-bottom: 16px;
   font-size: 20px;
@@ -63,8 +63,7 @@
   color: var(--sub);
 }
 
-/* ========== 오른쪽 폼 ========== */
-/* 입력칸 2개를 한 줄에 */
+/*오른쪽 폼*/
 .form-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -97,7 +96,7 @@ textarea {
   transition: border-color 0.3s, background-color 0.3s;
 }
 
-/* 입력 중인 칸 강조 */
+
 input:focus,
 textarea:focus {
   border-color: var(--main);
@@ -107,9 +106,9 @@ textarea {
   height: 160px;
 }
 
-/* ========== 문의 유형 콤보박스 ========== */
+/*문의 유형 콤보박스*/
 .combo {
-  position: relative; /* 목록 위치의 기준 */
+  position: relative;
 }
 
 .combo-btn {
@@ -125,13 +124,12 @@ textarea {
   transition: border-color 0.3s, background-color 0.3s;
 }
 
-/* 화살표 : 글자가 바뀌어도 남도록 ::after로 넣음 */
+
 .combo-btn::after {
   content: '▾';
   transition: transform 0.3s;
 }
 
-/* 옵션 목록 : 버튼 바로 아래에 겹쳐서, 평소엔 숨김 */
 .combo-list {
   display: none;
   position: absolute;
@@ -154,7 +152,7 @@ textarea {
   background-color: var(--bg);
 }
 
-/* 열림 상태 : .combo에 .open이 붙으면 */
+/*열림 상태 : .combo에 .open이 붙은 경우에만*/
 .combo.open .combo-btn {
   border-color: var(--main);
 }
@@ -167,8 +165,8 @@ textarea {
   transform: rotate(180deg);
 }
 
-/* ========== 에러 상태 ========== */
-/* 에러 메시지 : 평소엔 숨김 */
+/*에러 상태*/
+
 .msg {
   display: none;
   margin-top: 6px;
@@ -176,19 +174,17 @@ textarea {
   font-size: 14px;
 }
 
-/* JS가 .error를 붙인 칸은 빨간 테두리 */
 input.error,
 textarea.error,
 .combo.error .combo-btn {
   border-color: var(--error);
 }
 
-/* .error가 붙은 칸 바로 뒤의 메시지만 보이기 */
 .error + .msg {
   display: block;
 }
 
-/* 문의 보내기 버튼 */
+/*문의 보내기 버튼*/
 .submit-btn {
   width: 100%;
   margin-top: 8px;
@@ -198,8 +194,7 @@ textarea.error,
   background-color: var(--text);
 }
 
-/* ========== 문의 성공 모달 ========== */
-/* 딤드 : 화면 전체를 어둡게 덮고, 상자를 가운데에 (평소엔 숨김) */
+/*문의 성공 모달*/
 .modal {
   display: none;
   position: fixed;
@@ -214,7 +209,7 @@ textarea.error,
   display: flex;
 }
 
-/* 대화 상자 */
+/*대화 상자*/
 .modal-box {
   position: relative;
   width: 90%;
@@ -225,7 +220,6 @@ textarea.error,
   text-align: center;
 }
 
-/* 닫기 버튼 : 오른쪽 위 */
 .close {
   position: absolute;
   top: 16px;
@@ -252,8 +246,8 @@ textarea.error,
   margin-top: 24px;
 }
 
-/* ========== 반응형 ========== */
-/* 태블릿 (1439px 이하) */
+/*반응형*/
+/*태블릿*/
 @media (max-width: 1439px) {
   .contact-inner {
     gap: 24px;
@@ -265,7 +259,7 @@ textarea.error,
   }
 }
 
-/* 모바일 (767px 이하) */
+/*모바일*/
 @media (max-width: 767px) {
   .contact {
     padding: 56px 0 72px;
@@ -275,7 +269,7 @@ textarea.error,
     flex-direction: column;
   }
 
-  /* 세로 배치에서는 flex 비율 해제 */
+  /*세로 배치*/
   .contact-info,
   .contact-form {
     flex: none;
