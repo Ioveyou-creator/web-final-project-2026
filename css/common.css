@@ -4,14 +4,15 @@
 :root {
   --bg: #e8d5c0;      /* 배경 : 라이트브라운 */
   --surface: #fff8ee; /* 카드·폼·모달 : 아이보리 */
-  --main: #9c6b4e;    /* 버튼·강조 : 브라운 */
+  --main: #87573b;    /* 버튼·강조 : 브라운 */
   --text: #4a3428;    /* 글자 */
-  --sub: #7a6152;     /* 보조 글자 */
-  --point: #7c9a6e;   /* 포인트 : 식물 초록 */
+  --sub: #6e5547;     /* 보조 글자 */
+  --point: #566f49;   /* 포인트 : 식물 초록 */
   --line: #d4bfa8;    /* 구분선 */
   --glow: rgba(243, 217, 164, 0.8); /* 햇살 */
   --error: #c0392b;   /* 에러 */
   --dim: rgba(255, 248, 238, 0.35); /* 사진 위 반투명 막 */
+  --btn-text: #fff8ee; /* 버튼 글자 */
 }
 
 /* 다크모드 : body에 .dark-mode가 붙으면 변수 값만 바뀜 */
@@ -26,6 +27,7 @@ body.dark-mode {
   --glow: rgba(224, 168, 92, 0.2); /* 촛불빛 */
   --error: #ff8a7a;
   --dim: rgba(43, 33, 27, 0.6);
+  --btn-text: #2b211b; /* 밝은 버튼 위에는 어두운 글자 */
 }
 
 /* ========== 기본 ========== */
@@ -85,7 +87,7 @@ main {
   padding: 14px 32px;
   border-radius: 30px;
   background-color: var(--main);
-  color: #fff8ee;
+  color: var(--btn-text);
   font-weight: 700;
   transition: transform 0.3s;
 }
