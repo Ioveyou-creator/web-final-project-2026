@@ -20,9 +20,10 @@
 |---|---|---|
 | 배경 | `#E8D5C0` 라이트브라운 | `#2B211B` 딥 브라운 |
 | 카드 · 폼 · 모달 | `#FFF8EE` 아이보리 | `#3A2D24` |
-| 메인 (버튼 · 강조) | `#9C6B4E` 브라운 | `#C8946E` |
+| 메인 (버튼 · 강조) | `#87573B` 브라운 | `#C8946E` |
 | 글자 | `#4A3428` | `#F5EBDD` |
-| 포인트 | `#7C9A6E` 식물 초록 | `#8FAF80` |
+| 보조 글자 | `#6E5547` | `#C9B8A6` |
+| 포인트 | `#566F49` 식물 초록 | `#8FAF80` |
 
 ## 2. 페이지 구성 (섹션 4개 이상)
 
@@ -38,6 +39,8 @@
 | 6 | 후기 | 살짝 기울어진 메모지 카드 |
 
 섹션마다 레이아웃을 다르게 해서 같은 디자인이 반복되지 않게 한다.
+
+이미지 출처: [Unsplash](https://unsplash.com) 무료 이미지
 
 **문의하기 페이지 `contact.html`**
 - 입력 항목: 이름 · 이메일 · 문의 유형 · 연락처 · 희망 날짜 · 문의 내용
@@ -71,8 +74,113 @@
 
 ## 문항 1. JavaScript: 다크모드 토글 흐름
 
-(작성 예정)
+### 1. 이벤트 연결
+브라우저가 HTML을 읽을 때, JS가 이해할 수 있는 DOM으로 형태를 바꿔 줍니다. 그래서 `js/common.js`에서는 찾는 메서드인 `querySelector`로 버튼 클래스인 `toggle-btn`을 미리 찾아, 담은 변수인 `toggleBtn`에 넣어 둘 수 있습니다. 그리고 리스너인 `addEventListener`로 그 버튼에 `click` 이벤트를 연결해 둡니다. 이후 사용자가 버튼을 눌러 `click` 이벤트가 발생하면, 리스너가 실행되는 함수인 `toggleDarkMode`를 실행합니다.
+
+```js
+const toggleBtn = document.querySelector('.toggle-btn');
+toggleBtn.addEventListener('click', toggleDarkMode);
+```
+
+### 2. 함수 동작
+실행된 `toggleDarkMode` 함수는 두 가지 일을 순서대로 합니다. 먼저 `body`의 다크모드 클래스를 붙이거나 뗍니다. 그다음 `classList.contains`로 지금 다크모드 상태인지 확인해서, 다크모드이면 버튼 글자를 `textContent`로 '라이트모드'로, 아니면 '다크모드'로 바꿉니다. 그래서 버튼에는 항상 누르면 바뀔 모드가 표시됩니다.
+
+```js
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+
+  if (document.body.classList.contains('dark-mode')) {
+    toggleBtn.textContent = '라이트모드';
+  } else {
+    toggleBtn.textContent = '다크모드';
+  }
+}
+```
+
+### 3. 클래스 변화
+클래스는 `classList.toggle('dark-mode')` 한 줄로 바꿉니다. `toggle`은 스위치처럼 동작해서, `body`에 `dark-mode` 클래스가 없으면 붙이고 있으면 뗍니다. 그래서 버튼을 누를 때마다 `<body>`와 `<body class="dark-mode">`가 번갈아 바뀝니다. `add`와 `remove`를 따로 쓰지 않아도 하나로 두 상태를 오갈 수 있습니다.
+
+### 4. CSS 연결
+`css/common.css`에서는 색을 요소마다 직접 쓰지 않고 CSS 변수로 관리합니다. `:root`에 `--bg`, `--text` 같은 변수에 밝은 색을 넣어 두고, `body.dark-mode`에는 같은 이름의 변수에 어두운 색을 넣어 두었습니다. 실제로 색을 칠할 때는 `var(--bg)`처럼 변수 이름으로만 꺼내 씁니다.
+
+```css
+:root {
+  --bg: #e8d5c0;
+  --text: #4a3428;
+}
+
+body.dark-mode {
+  --bg: #2b211b;
+  --text: #f5ebdd;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+```
+
+그래서 JS가 `body`에 `dark-mode` 클래스를 붙이면, 색 코드 하나하나를 바꾸지 않아도 변수에 들어 있는 값만 어두운 색으로 바뀝니다. 헤더, 카드, 폼, 모달처럼 이 변수를 쓰는 모든 곳이 같이 바뀌기 때문에 페이지 전체 색이 한 번에 전환됩니다. 색을 바꾸고 싶을 때도 변수 한 줄만 고치면 되어서 관리하기 편합니다.
 
 ## 문항 2. HTML + CSS: 반응형 영역 설명
 
-(작성 예정)
+구현한 홈페이지에서 클래스 카드 부분을 설명하도록 하겠습니다. 이 부분을 선택한 이유는 화면의 너비가 줄어들수록 한 줄에 모든 카드를 담기 어려워, 너비에 맞춰 열을 줄여야 했기 때문입니다.
+
+### 1. HTML 구조
+`index.html`의 클래스 소개 영역은 `<section class="section class">`로 감싸져 있습니다. 그 안의 `<div class="class-list">`가 카드들을 담는 상자이고, 이 상자 안에 같은 클래스 이름을 가진 `<article class="class-card">` 4개(스크랩 다이어리, 조향, 향초, 러그 터프팅)가 들어 있습니다. 카드 4개가 모두 같은 `class-card` 이름표를 달고 있어서, CSS 한 번으로 4개를 같은 모양으로 꾸밀 수 있습니다.
+
+```html
+<section class="section class" id="class">
+  <div class="inner">
+    <div class="class-list">
+      <article class="class-card">...</article>
+      <article class="class-card">...</article>
+      <article class="class-card">...</article>
+      <article class="class-card">...</article>
+    </div>
+  </div>
+</section>
+```
+
+### 2. 기본 CSS (PC)
+`css/main.css`에서 카드를 감싼 `.class-list`에 `display: grid`를 주어 카드를 바둑판처럼 배치했습니다. `grid-template-columns`는 가로 칸(열)을 몇 개로 나눌지 정하는 속성인데, `repeat(4, 1fr)`로 똑같은 너비의 칸 4개를 만들었습니다. 그래서 1440px 이상의 PC 화면에서는 카드 4개가 한 줄에 나란히 보입니다. 카드 사이 간격은 `gap: 24px`입니다.
+
+```css
+.class-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+```
+
+### 3. 미디어쿼리에서 바뀌는 속성
+기본 CSS는 PC 기준으로 작성하고, 화면이 작아질 때 `max-width` 미디어쿼리로 바뀌는 속성만 다시 적었습니다. 두 구간 모두 `grid-template-columns` 속성 하나만 바뀌고, `display`와 `gap`은 그대로 유지됩니다.
+
+```css
+/* 태블릿 */
+@media (max-width: 1439px) {
+  .class-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+  .class-list {
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+| 화면 | 미디어쿼리 조건 | `grid-template-columns` 값 |
+|---|---|---|
+| PC | 조건 없음 (기본) | `repeat(4, 1fr)` |
+| 태블릿 | `max-width: 1439px` | `repeat(2, 1fr)` |
+| 모바일 | `max-width: 767px` | `1fr` |
+
+### 4. 화면 변화
+- **PC (1440px 이상)**: 칸이 4개라서 카드 4개가 한 줄에 나란히 보입니다.
+- **태블릿 (768px ~ 1439px)**: 칸이 2개로 줄어 카드가 2개씩 두 줄로 배치됩니다. 열이 줄어든 만큼 카드 하나의 너비가 넓어져 사진과 글이 더 크게 보입니다.
+- **모바일 (767px 이하)**: 칸이 1개가 되어 카드가 화면 너비를 꽉 채우고, 위에서 아래로 한 장씩 쌓입니다.
+
+열 개수만 바꾸면 grid가 남는 카드를 자동으로 다음 줄로 넘겨 주기 때문에, 카드의 HTML은 그대로 두고 CSS 한 줄로 화면에 맞는 모양을 만들 수 있었습니다.
