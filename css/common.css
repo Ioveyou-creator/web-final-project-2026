@@ -1,0 +1,270 @@
+/*두 페이지 공통 스타일 구현*/
+
+/*컬러*/
+:root {
+  --bg: #e8d5c0;      /* 배경 : 라이트브라운 */
+  --surface: #fff8ee; /* 카드·폼·모달 : 아이보리 */
+  --main: #87573b;    /* 버튼·강조 : 브라운 */
+  --text: #4a3428;    
+  --sub: #6e5547;     
+  --point: #566f49;   
+  --line: #d4bfa8;   
+  --glow: rgba(243, 217, 164, 0.8); /* 햇살 톤 */
+  --error: #c0392b; 
+  --dim: rgba(255, 248, 238, 0.35); /* 사진 위 반투명 막 */
+  --btn-text: #fff8ee; 
+}
+
+/* 다크모드 */
+body.dark-mode {
+  --bg: #2b211b;
+  --surface: #3a2d24;
+  --main: #c8946e;
+  --text: #f5ebdd;
+  --sub: #c9b8a6;
+  --point: #8faf80;
+  --line: #5a4638;
+  --glow: rgba(224, 168, 92, 0.2); /* 촛불빛 */
+  --error: #ff8a7a;
+  --dim: rgba(43, 33, 27, 0.6);
+  --btn-text: #2b211b;
+}
+
+/* 기본*/
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+main {
+  flex: 1;
+}
+
+/*공통 레이아웃*/
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+/*손글씨 라벨*/
+.section-label {
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  color: var(--point);
+}
+
+.section-title {
+  font-size: 36px;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  color: var(--sub);
+}
+
+/*머리글 */
+.section-head {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+/*공통 버튼*/
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 30px;
+  background-color: var(--main);
+  color: var(--btn-text);
+  font-weight: 700;
+  transition: transform 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/*테두리만 있는 버튼*/
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--main);
+  color: var(--main);
+}
+
+/*헤더*/
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.3s;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--main);
+}
+
+.logo span {
+  font-family: 'Gaegu', cursive;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--sub);
+}
+
+.menu {
+  display: flex;
+  gap: 36px;
+}
+
+.menu a {
+  font-weight: 700;
+  transition: color 0.3s;
+}
+
+.menu a:hover {
+  color: var(--main);
+}
+
+.header-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/*햄버거 버튼 : PC에선 숨김*/
+.hamburger {
+  display: none;
+  font-size: 24px;
+}
+
+/*푸터*/
+.footer {
+  background-color: var(--surface);
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.footer-brand p {
+  margin-top: 8px;
+}
+
+.footer-info {
+  display: flex;
+  gap: 60px;
+}
+
+.footer-info h2 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.footer-info a:hover {
+  color: var(--main);
+}
+
+.copyright {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+}
+
+/*반응형 */
+/* 태블릿*/
+@media (max-width: 1439px) {
+  .menu {
+    gap: 24px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+
+  .footer-info {
+    gap: 40px;
+  }
+}
+
+/* 모바일*/
+@media (max-width: 767px) {
+  .header-inner {
+    height: 64px;
+  }
+
+  /* 메뉴*/
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .menu a {
+    display: block;
+    padding: 14px 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .footer-inner {
+    gap: 32px;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    gap: 24px;
+  }
+}

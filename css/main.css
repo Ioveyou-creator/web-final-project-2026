@@ -1,0 +1,391 @@
+/*메인 페이지 전용 스타일 */
+
+/*히어로*/
+.hero {
+  position: relative;
+  z-index: 0; 
+  padding: 140px 0;
+  background:
+    radial-gradient(circle at 80% 20%, var(--glow), transparent 60%),
+    linear-gradient(var(--dim), var(--dim)),
+    url(../images/hero.jpg) center / cover no-repeat;
+  text-align: center;
+}
+
+/* 글 상자*/
+.hero-content {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 40px;
+  background-color: var(--surface);
+  border-radius: 16px;
+  transition: background-color 0.3s;
+}
+
+.hero-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--line);
+  border-radius: 16px;
+  transform: rotate(-3deg);
+}
+
+.hero-title {
+  margin: 8px 0 20px;
+  font-size: 52px;
+  line-height: 1.3;
+}
+
+.hero-title strong {
+  color: var(--main);
+}
+
+.hero-desc {
+  margin-bottom: 36px;
+  color: var(--sub);
+  font-size: 18px;
+}
+
+.hero-btns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+
+.story {
+  background-color: var(--surface);
+  transition: background-color 0.3s;
+}
+
+
+.story-inner {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.story-img,
+.story-text {
+  flex: 1;
+}
+
+
+.story-img img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.story-text p {
+  margin-bottom: 16px;
+  color: var(--sub);
+}
+
+.story-text .section-label {
+  margin-bottom: 0;
+  color: var(--point);
+}
+
+
+.story-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.story-tags li {
+  padding: 6px 16px;
+  border-radius: 20px;
+  background-color: var(--bg);
+  color: var(--main);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/*클래스*/
+.class-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.class-card {
+  border-radius: 16px;
+  background-color: var(--surface);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.class-card:hover {
+  transform: translateY(-8px);
+}
+
+/*사진*/
+.class-img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px 16px 0 0;
+}
+
+.class-body {
+  padding: 24px;
+}
+
+.class-num {
+  font-family: 'Gaegu', cursive;
+  font-size: 20px;
+  color: var(--point);
+}
+
+.class-body h3 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.class-desc {
+  margin-bottom: 20px;
+  color: var(--sub);
+  font-size: 15px;
+}
+
+/*소요 시간,인원, 가격*/
+.class-info {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 14px;
+}
+
+.class-info div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.class-info dt {
+  color: var(--sub);
+}
+
+.class-info dd {
+  font-weight: 700;
+}
+
+.class-btn {
+  margin-top: 48px;
+  text-align: center;
+}
+
+/*카페 메뉴*/
+.cafe {
+  background-color: var(--surface);
+  transition: background-color 0.3s;
+}
+
+/*메뉴판*/
+.menu-board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 64px;
+  padding: 48px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.menu-table {
+  width: 100%;
+}
+
+.menu-table caption {
+  margin-bottom: 16px;
+  font-family: 'Gaegu', cursive;
+  font-size: 30px;
+  color: var(--main);
+  text-align: left;
+}
+
+.menu-table th,
+.menu-table td {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+  text-align: left;
+}
+
+/*머리줄*/
+.menu-table thead th {
+  border-bottom: 2px solid var(--main);
+  color: var(--sub);
+  font-size: 14px;
+}
+
+
+.menu-table td,
+.menu-table .price {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.menu-table tbody th span {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.menu-note {
+  margin-top: 24px;
+  color: var(--sub);
+  font-size: 14px;
+  text-align: center;
+}
+
+/*갤러리*/
+.swiper {
+  padding-bottom: 56px; 
+  --swiper-theme-color: var(--main); 
+}
+
+.gallery-img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.gallery-caption {
+  margin-top: 12px;
+  font-family: 'Gaegu', cursive;
+  font-size: 20px;
+  text-align: center;
+}
+
+/*후기*/
+.review-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.review-card {
+  position: relative;
+  width: 320px;
+  padding: 44px 28px 28px;
+  background-color: var(--surface);
+  box-shadow: 0 6px 16px rgba(74, 52, 40, 0.12);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.review-card::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 100px;
+  height: 28px;
+  background-color: var(--glow);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+
+.tilt-left {
+  transform: rotate(-2deg);
+}
+
+.tilt-right {
+  transform: rotate(2deg);
+}
+
+.review-card:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.review-star {
+  color: var(--main);
+  letter-spacing: 2px;
+}
+
+.review-text {
+  margin: 12px 0 20px;
+}
+
+.review-name {
+  font-family: 'Gaegu', cursive;
+  font-size: 18px;
+  color: var(--sub);
+  text-align: right;
+}
+
+/*반응형*/
+/*태블릿*/
+@media (max-width: 1439px) {
+  .hero {
+    padding: 100px 0;
+  }
+
+  .hero-title {
+    font-size: 44px;
+  }
+
+  .story-inner {
+    gap: 48px;
+  }
+
+  .class-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-board {
+    gap: 40px;
+    padding: 40px;
+  }
+}
+
+/*모바일*/
+@media (max-width: 767px) {
+  .hero {
+    padding: 64px 0;
+  }
+
+  .hero-content {
+    padding: 40px 24px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+  }
+
+  .story-inner {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* 세로 배치*/
+  .story-img {
+    flex: none;
+  }
+
+  .class-list {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-board {
+    grid-template-columns: 1fr;
+    padding: 28px 20px;
+  }
+
+  .review-card {
+    width: 100%;
+  }
+
+}
